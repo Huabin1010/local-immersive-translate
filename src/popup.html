@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>本地沉浸式翻译</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="brand">
+      <div class="logo">译</div>
+      <div class="brand-text">
+        <h1>本地沉浸式翻译</h1>
+        <p>Local Immersive Translate</p>
+      </div>
+      <button id="settingsIcon" class="icon-btn" type="button" title="设置">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path
+            d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          />
+          <path
+            d="M19.4 13.5a7.7 7.7 0 0 0 0-3l1.7-1.3-2-3.4-2 .8a7.6 7.6 0 0 0-2.6-1.5L14.2 3h-4l-.3 2.1A7.6 7.6 0 0 0 7.3 6.6l-2-.8-2 3.4 1.7 1.3a7.7 7.7 0 0 0 0 3l-1.7 1.3 2 3.4 2-.8a7.6 7.6 0 0 0 2.6 1.5l.3 2.1h4l.3-2.1a7.6 7.6 0 0 0 2.6-1.5l2 .8 2-3.4-1.7-1.3Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </header>
+
+    <section class="status-card">
+      <div class="status-line">
+        <span id="statusDot" class="dot"></span>
+        <span id="statusText" class="status-text">未翻译</span>
+        <span id="modelBadge" class="badge">本地</span>
+      </div>
+      <p id="statusSub" class="status-sub">正在读取当前页面…</p>
+      <div id="progressTrack" class="progress" hidden>
+        <span id="progressBar"></span>
+      </div>
+    </section>
+
+    <button id="mainBtn" class="primary" type="button" disabled>翻译此页面</button>
+
+    <section class="card">
+      <label class="row" for="langSelect">
+        <span class="row-label">目标语言</span>
+        <select id="langSelect" class="select"></select>
+      </label>
+
+      <div class="row">
+        <span class="row-label">显示方式</span>
+        <div id="displayMode" class="segmented">
+          <button type="button" data-mode="below">双语对照</button>
+          <button type="button" data-mode="replace">仅译文</button>
+        </div>
+      </div>
+
+      <label class="row" for="autoToggle">
+        <span class="row-label">默认自动翻译<em class="row-note">未单独设置的网站</em></span>
+        <input id="autoToggle" class="switch" type="checkbox" />
+      </label>
+
+      <label class="row" for="siteAutoSelect">
+        <span class="row-label">此网站自动翻译<em id="siteHost" class="row-note">读取中…</em></span>
+        <select id="siteAutoSelect" class="select" disabled>
+          <option value="inherit">跟随默认</option>
+          <option value="on">自动翻译</option>
+          <option value="off">不自动翻译</option>
+        </select>
+      </label>
+    </section>
+
+    <footer class="footer">
+      <button id="settingsBtn" class="link" type="button">全部设置</button>
+      <button id="usageBtn" class="link" type="button">今日消耗</button>
+      <button id="clearCacheBtn" class="link" type="button">清理缓存</button>
+      <span id="cacheInfo" class="cache-info"></span>
+      <span id="usageInfo" class="usage-info"></span>
+    </footer>
+
+    <script src="shared/config.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

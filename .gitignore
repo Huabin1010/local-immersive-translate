@@ -1,0 +1,15 @@
+# 依赖与系统文件
+node_modules/
+.DS_Store
+Thumbs.db
+
+# 日志与临时文件
+*.log
+*.tmp
+tmp/
+.cache/
+
+# 本地私有配置（不要把真实密钥提交进仓库）
+.env
+.env.*
+!.env.example

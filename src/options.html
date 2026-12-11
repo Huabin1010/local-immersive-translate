@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>本地沉浸式翻译 · 设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">译</div>
+        <div>
+          <h1>本地沉浸式翻译</h1>
+          <p>完全本地 · 自己配置模型 · 数据不出你的接口</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="saveHint" class="save-hint"></span>
+        <button id="resetBtn" class="btn ghost" type="button">恢复默认</button>
+        <button id="saveBtn" class="btn primary" type="button">保存设置</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>模型连接</h2>
+              <p>接口、模型和密钥都需要你自己填写。支持任意 OpenAI 兼容服务，也可以接 Ollama、LM Studio、llama.cpp 等本地模型。</p>
+            </div>
+            <span class="pill">OpenAI 兼容</span>
+          </div>
+
+          <div class="presets">
+            <button class="chip" type="button" data-preset="ollama">Ollama</button>
+            <button class="chip" type="button" data-preset="lmstudio">LM Studio</button>
+            <button class="chip" type="button" data-preset="llamacpp">llama.cpp</button>
+          </div>
+
+          <div class="field">
+            <label for="apiBaseUrl">接口地址</label>
+            <input
+              id="apiBaseUrl"
+              type="url"
+              spellcheck="false"
+              placeholder="http://127.0.0.1:11434/v1"
+            />
+            <p class="hint">填到 <code>/v1</code> 即可，扩展会自动补全 <code>/chat/completions</code>。</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="model">模型名称</label>
+              <input id="model" type="text" spellcheck="false" placeholder="例如 qwen2.5:7b、gpt-4o-mini" />
+              <p class="hint">填服务端实际使用的模型名；Ollama 用 <code>ollama list</code> 查看本地模型。</p>
+            </div>
+            <div class="field">
+              <label for="apiKey">API Key</label>
+              <div class="input-with-button">
+                <input id="apiKey" type="password" spellcheck="false" placeholder="本地服务通常留空" />
+                <button id="toggleKey" class="mini" type="button">显示</button>
+              </div>
+              <p class="hint">只保存在浏览器本机，不会发往别处。</p>
+            </div>
+          </div>
+
+          <div class="test-row">
+            <button id="testBtn" class="btn secondary" type="button">测试连接</button>
+            <span id="testResult" class="test-result"></span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>翻译设置</h2>
+              <p>控制目标语言、双语排版和请求节奏。</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="targetLang">目标语言</label>
+              <select id="targetLang"></select>
+            </div>
+            <div class="field">
+              <label>显示方式</label>
+              <div id="displayMode" class="segmented">
+                <button type="button" data-mode="below">双语对照</button>
+                <button type="button" data-mode="replace">仅译文</button>
+              </div>
+              <p class="hint">双语对照保留原文，在下方插入译文。</p>
+            </div>
+          </div>
+
+          <div class="field-row three">
+            <div class="field">
+              <label for="batchSize">每批段数</label>
+              <input id="batchSize" type="number" min="1" max="20" step="1" />
+            </div>
+            <div class="field">
+              <label for="maxBatchChars">单批字符上限</label>
+              <input id="maxBatchChars" type="number" min="200" max="20000" step="100" />
+            </div>
+            <div class="field">
+              <label for="concurrency">并发请求</label>
+              <input id="concurrency" type="number" min="1" max="6" step="1" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="minTextLength">最短翻译长度</label>
+              <input id="minTextLength" type="number" min="1" max="50" step="1" />
+              <p class="hint">低于这个字符数的短语会被跳过，避免翻译零碎 UI 文本。</p>
+            </div>
+            <div class="field">
+              <label for="fontSize">译文字号 <output id="fontSizeValue">0.96em</output></label>
+              <input id="fontSize" type="range" min="0.8" max="1.4" step="0.02" />
+              <p class="preview" id="fontPreview">译文预览：阅读应当自然、安静，不打断原文。</p>
+            </div>
+          </div>
+
+          <div class="toggle-grid">
+            <label class="toggle-row">
+              <span>
+                默认自动翻译
+                <em>未单独设置的网站</em>
+              </span>
+              <input id="autoTranslate" class="switch" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>懒加载：滚动到再翻译</span>
+              <input id="lazyTranslate" class="switch" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>使用本地翻译缓存</span>
+              <input id="cacheEnabled" class="switch" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>翻译时显示加载动画</span>
+              <input id="showLoading" class="switch" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>翻译视频字幕（YouTube）</span>
+              <input id="subtitleTranslate" class="switch" type="checkbox" />
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>网站自动翻译</h2>
+              <p>为单个网站覆盖全局的自动翻译开关，未列出的网站继续跟随默认设置。</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="siteAutoHost">网站域名</label>
+              <input
+                id="siteAutoHost"
+                type="text"
+                spellcheck="false"
+                placeholder="docs.example.com"
+              />
+              <p class="hint">支持粘贴完整链接，保存时会自动取出域名。</p>
+            </div>
+            <div class="field">
+              <label for="siteAutoMode">行为</label>
+              <select id="siteAutoMode">
+                <option value="on">打开时自动翻译</option>
+                <option value="off">打开时不自动翻译</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="site-rule-actions">
+            <button id="siteAutoAddBtn" class="btn secondary" type="button">添加 / 更新</button>
+            <span id="siteAutoHint" class="test-result"></span>
+          </div>
+
+          <div id="siteAutoList" class="site-rule-list"></div>
+          <p class="hint">当前网站也可以在扩展弹窗里直接切换，无需打开设置页。</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>上下文与提示词</h2>
+              <p>让译文更连贯，并固定专有名词的译法。</p>
+            </div>
+          </div>
+
+          <label class="toggle-row wide">
+            <span>
+              发送页面上下文
+              <em>从正文抽取一小段作为背景，只发送给你配置的接口。</em>
+            </span>
+            <input id="pageContextEnabled" class="switch" type="checkbox" />
+          </label>
+
+          <label class="toggle-row wide">
+            <span>
+              AI 高级上下文翻译
+              <em>抽取标题、小标题与正文摘要，帮助模型消解指代、统一术语并保持语气。缓存 key 只绑定页面地址与标题，不会因页面细微变化全部失效。</em>
+            </span>
+            <input id="advancedContextEnabled" class="switch" type="checkbox" />
+          </label>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="advancedContextScope">高级上下文范围</label>
+              <select id="advancedContextScope">
+                <option value="article">文章 / 主内容（推荐）</option>
+                <option value="page">整页正文</option>
+                <option value="viewport">当前页面（主内容回退）</option>
+              </select>
+              <p class="hint">范围越大上下文越完整，但每次请求的输入 token 也更多。</p>
+            </div>
+            <div class="field">
+              <label for="contextExcerptLength">上下文长度（字符）</label>
+              <input id="contextExcerptLength" type="number" min="0" max="8000" step="100" />
+              <p class="hint">基础上下文与高级上下文共用这一长度。</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="glossary">术语表 <span id="glossaryCount" class="count"></span></label>
+            <textarea
+              id="glossary"
+              rows="6"
+              spellcheck="false"
+              placeholder="Immersion => 沉浸&#10;large language model => 大语言模型&#10;context window => 上下文窗口"
+            ></textarea>
+            <p class="hint">每行一条，支持 <code>原文 => 译文</code>、<code>原文 = 译文</code> 或制表符分隔。只注入当前批次命中的术语。</p>
+          </div>
+
+          <div class="field">
+            <label for="stylePrompt">额外风格要求</label>
+            <textarea
+              id="stylePrompt"
+              rows="4"
+              placeholder="例如：语气自然、简洁，面向普通读者；保留品牌名不译。"
+            ></textarea>
+          </div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>开始使用</h2>
+              <p>三步跑起来。</p>
+            </div>
+          </div>
+          <ol class="steps">
+            <li>
+              <span class="step-num">1</span>
+              <div>默认接口已配置好，可直接跳到第 3 步；想用本地模型再启动 Ollama：<code>ollama serve</code></div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>拉取并确认模型：<code>ollama pull qwen2.5:7b</code>，然后在上面填入本地地址。</div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>打开任意网页，点击扩展图标或按 <kbd>Alt</kbd> + <kbd>T</kbd> 翻译。</div>
+            </li>
+          </ol>
+          <p class="note">划词后可点悬浮的「译」按钮；在设置里可改为自动弹出或关闭。</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>缓存</h2>
+              <p>译文按模型、语言、术语和页面上下文缓存在本机 IndexedDB。切换双语 / 仅译文不会重新请求。</p>
+            </div>
+          </div>
+          <div id="cacheStats" class="cache-stats">读取中…</div>
+          <button id="clearCacheBtn" class="btn secondary full" type="button">清理翻译缓存</button>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>今日翻译消耗</h2>
+              <p>本地统计请求、token 与缓存命中率，不上传任何数据。</p>
+            </div>
+          </div>
+          <div id="usageSummary" class="usage-summary">读取中…</div>
+          <div class="usage-actions">
+            <button id="openUsageBtn" class="btn secondary" type="button">查看详细消耗</button>
+            <button id="clearUsageBtn" class="btn ghost" type="button">清空今日</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>高级</h2>
+              <p>请求超时、划词行为和排除区域。</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="selectionTranslate">划词翻译</label>
+              <select id="selectionTranslate">
+                <option value="button">显示「译」按钮</option>
+                <option value="auto">选中后自动翻译</option>
+                <option value="off">关闭</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="requestTimeoutMs">请求超时（毫秒）</label>
+              <input id="requestTimeoutMs" type="number" min="1000" max="600000" step="1000" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="requestDelayMs">请求间隔（毫秒）</label>
+              <input id="requestDelayMs" type="number" min="0" max="10000" step="100" />
+              <p class="hint">本地模型吃力时调大，避免并发过高。</p>
+            </div>
+            <div class="field">
+              <label for="maxTokens">最大输出 tokens</label>
+              <input id="maxTokens" type="number" min="0" max="32768" step="128" />
+              <p class="hint">0 表示不传该参数。</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="temperature">温度 <output id="temperatureValue">0.2</output></label>
+            <input id="temperature" type="range" min="0" max="1" step="0.05" />
+          </div>
+
+          <div class="field">
+            <label for="excludeSelectors">不翻译的选择器</label>
+            <textarea id="excludeSelectors" rows="5" spellcheck="false"></textarea>
+            <p class="hint">CSS 选择器，逗号分隔。默认排除导航、页脚、代码块和扩展自身的 UI。</p>
+          </div>
+        </section>
+
+        <section class="card privacy">
+          <div class="card-head">
+            <div>
+              <h2>隐私</h2>
+              <p>没有账号，没有云端。</p>
+            </div>
+          </div>
+          <p class="note">
+            扩展不包含任何官方服务。所有翻译请求都直接发往你填写的接口；页面正文、上下文和术语只在本机与你的模型服务之间传输。
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <script src="shared/config.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

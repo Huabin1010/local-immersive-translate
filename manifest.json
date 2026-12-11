@@ -1,0 +1,85 @@
+{
+  "manifest_version": 3,
+  "name": "本地沉浸式翻译",
+  "version": "0.2.0",
+  "description": "沉浸式双语网页翻译。接口地址、模型和 API Key 全部由你自己配置，支持 Ollama / LM Studio / 任意 OpenAI 兼容服务。",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "本地沉浸式翻译"
+  },
+  "options_page": "src/options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/shared/config.js",
+        "src/shared/site-rules.data.js",
+        "src/shared/site-rules.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.youtube-nocookie.com/*",
+        "*://*.youtubekids.com/*",
+        "*://*.youtubeeducation.com/*"
+      ],
+      "js": [
+        "src/shared/timedtext.js",
+        "src/youtube-subtitle-hook.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.youtube-nocookie.com/*",
+        "*://*.youtubekids.com/*",
+        "*://*.youtubeeducation.com/*",
+        "*://x.com/*",
+        "*://*.x.com/*",
+        "*://twitter.com/*",
+        "*://*.twitter.com/*"
+      ],
+      "js": [
+        "src/shared/config.js",
+        "src/shared/site-rules.data.js",
+        "src/shared/site-rules.js",
+        "src/shared/timedtext.js",
+        "src/subtitles.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "toggle-translation": {
+      "suggested_key": {
+        "default": "Alt+T"
+      },
+      "description": "翻译 / 恢复当前页面"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>翻译消耗 · 沉浸式翻译</title>
+    <link rel="stylesheet" href="usage.css" />
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">译</div>
+        <div>
+          <h1>翻译消耗</h1>
+          <p id="subtitle" class="subtitle">本地统计 · 每天 0 点重新计算</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="refreshBtn" class="btn secondary" type="button">刷新</button>
+        <button id="clearBtn" class="btn ghost" type="button">清空今日</button>
+        <button id="optionsBtn" class="btn ghost" type="button">返回设置</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="tag">TODAY</span>
+          <h2 id="heroTitle">今天的翻译消耗</h2>
+          <p id="heroHint">正在读取本地统计…</p>
+        </div>
+        <div class="hero-stats">
+          <article class="hero-card">
+            <span class="hero-label">API 请求</span>
+            <strong id="heroRequests">—</strong>
+            <span id="heroRequestsNote" class="hero-note">含重试与连接测试</span>
+          </article>
+          <article class="hero-card">
+            <span class="hero-label">缓存命中率</span>
+            <strong id="heroHitRate">—</strong>
+            <span id="heroHitRateNote" class="hero-note">命中越多越省 token</span>
+          </article>
+          <article class="hero-card">
+            <span class="hero-label">消耗 tokens</span>
+            <strong id="heroTokens">—</strong>
+            <span id="heroTokensNote" class="hero-note">输入 + 输出</span>
+          </article>
+          <article class="hero-card">
+            <span class="hero-label">翻译字符</span>
+            <strong id="heroChars">—</strong>
+            <span id="heroCharsNote" class="hero-note">输入 → 输出</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel trend-panel">
+        <div class="panel-head">
+          <div>
+            <h3>近 7 天趋势</h3>
+            <p>柱高按请求数计算，悬停可查看当天 tokens 与缓存命中率。</p>
+          </div>
+          <div class="legend">
+            <span><i class="dot dot-api"></i>请求</span>
+            <span><i class="dot dot-cache"></i>缓存命中</span>
+          </div>
+        </div>
+        <div id="trend" class="trend" role="img" aria-label="近 7 天翻译请求趋势"></div>
+      </section>
+
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>来源分布</h3>
+              <p>今天不同翻译入口的请求占比。</p>
+            </div>
+          </div>
+          <div id="sources" class="breakdown"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>站点排行</h3>
+              <p>今天消耗 tokens 最多的网站。</p>
+            </div>
+          </div>
+          <div id="sites" class="breakdown"></div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>24 小时分布</h3>
+            <p>按本机时间统计，当前小时会高亮。</p>
+          </div>
+          <span id="updatedAt" class="updated-at"></span>
+        </div>
+        <div id="hours" class="hours" role="img" aria-label="今日 24 小时翻译请求分布"></div>
+        <div id="hourLabels" class="hour-labels"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>明细</h3>
+            <p>失败请求和节省字符可以帮你判断缓存与网络是否健康。</p>
+          </div>
+        </div>
+        <dl id="details" class="details"></dl>
+      </section>
+
+      <p class="footnote">
+        统计仅保存在本机 <code>chrome.storage.local</code>，保留 30 天；清理浏览器数据会一并删除。
+      </p>
+    </main>
+
+    <script src="usage.js"></script>
+  </body>
+</html>

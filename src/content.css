@@ -1,0 +1,242 @@
+html {
+  --lit-font-size: 0.96em;
+}
+
+.lit-translation[data-lit-translation] {
+  display: block !important;
+  margin: 0.4em 0 0.05em !important;
+  padding: 0 0 0 0.7em !important;
+  border-left: 2px solid rgba(37, 99, 235, 0.45) !important;
+  font-family: inherit !important;
+  font-size: var(--lit-font-size, 0.96em) !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  line-height: 1.72 !important;
+  letter-spacing: normal !important;
+  text-align: inherit !important;
+  text-decoration: none !important;
+  text-indent: 0 !important;
+  color: inherit !important;
+  background: transparent !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  opacity: 1 !important;
+}
+
+.lit-translation[data-lit-translation]::before,
+.lit-translation[data-lit-translation]::after {
+  content: none !important;
+}
+
+[data-lit-inline-hidden="1"] {
+  display: none !important;
+}
+
+/* 仅译文模式：原文仍保持完整可读，只叠加一层扫光表示正在翻译。
+   底色常驻 + 扫光移动，保证任何一帧截图都能看出「正在翻译」；
+   只改背景，不改 display / padding / margin / 高度，避免页面跳动。 */
+[data-lit-translating="1"] {
+  background-color: rgba(59, 130, 246, 0.09) !important;
+  background-image: linear-gradient(
+    100deg,
+    rgba(59, 130, 246, 0.06) 20%,
+    rgba(37, 99, 235, 0.34) 40%,
+    rgba(96, 165, 250, 0.5) 50%,
+    rgba(37, 99, 235, 0.34) 60%,
+    rgba(59, 130, 246, 0.06) 80%
+  ) !important;
+  background-repeat: repeat !important;
+  background-size: 220% 100% !important;
+  background-position: 100% 50% !important;
+  border-radius: 4px !important;
+  animation: lit-inline-shimmer 1.2s linear infinite !important;
+}
+
+@keyframes lit-inline-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 仅译文模式下失败不再完全静默：不插入元素，只在原文底部加一条红色虚线。 */
+[data-lit-error="1"] {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(239, 68, 68, 0.16) 0 6px,
+    rgba(239, 68, 68, 0) 6px 12px
+  ) !important;
+  box-shadow: inset 0 -2px 0 rgba(239, 68, 68, 0.7) !important;
+  border-radius: 4px !important;
+}
+
+.lit-translation.lit-replace[data-lit-translation] {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-left: 0 !important;
+  color: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+.lit-translation.lit-loading[data-lit-translation] {
+  border-left-color: rgba(148, 163, 184, 0.45) !important;
+}
+
+.lit-translation .lit-loading-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.4em !important;
+  margin: 0 0 0.35em !important;
+  line-height: 1 !important;
+}
+
+.lit-translation .lit-loading-spinner {
+  display: inline-block !important;
+  flex: none !important;
+  box-sizing: border-box !important;
+  width: 12px !important;
+  height: 12px !important;
+  padding: 0 !important;
+  border: 2px solid rgba(37, 99, 235, 0.22) !important;
+  border-top-color: #2563eb !important;
+  border-radius: 50% !important;
+  animation: lit-spin 0.6s linear infinite !important;
+}
+
+.lit-translation .lit-loading-label {
+  color: #64748b !important;
+  font-size: 0.78em !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.lit-translation .lit-loading-bar {
+  display: block !important;
+  height: 0.7em !important;
+  margin: 0.22em 0 !important;
+  border-radius: 4px !important;
+  background: linear-gradient(90deg, #eef2f7 25%, #e2e8f0 37%, #eef2f7 63%) !important;
+  background-size: 400% 100% !important;
+  animation: lit-shimmer 1.3s ease infinite !important;
+}
+
+.lit-translation.lit-error[data-lit-translation] {
+  border-left-color: rgba(220, 38, 38, 0.55) !important;
+  color: #b91c1c !important;
+  font-size: 0.86em !important;
+}
+
+.lit-translation .lit-error-text {
+  color: inherit !important;
+}
+
+.lit-translation .lit-retry {
+  all: unset;
+  display: inline !important;
+  margin-left: 0.5em !important;
+  color: #2563eb !important;
+  font-size: 1em !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px !important;
+}
+
+.lit-translation .lit-retry:hover {
+  color: #1d4ed8 !important;
+}
+
+@keyframes lit-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@keyframes lit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(359deg);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .lit-translation[data-lit-translation] {
+    border-left-color: rgba(96, 165, 250, 0.55) !important;
+  }
+
+  .lit-translation .lit-loading-spinner {
+    border-color: rgba(147, 197, 253, 0.24) !important;
+    border-top-color: #93c5fd !important;
+  }
+
+  .lit-translation .lit-loading-label {
+    color: #94a3b8 !important;
+  }
+
+  .lit-translation .lit-loading-bar {
+    background: linear-gradient(90deg, #1e293b 25%, #334155 37%, #1e293b 63%) !important;
+    background-size: 400% 100% !important;
+  }
+
+  [data-lit-translating="1"] {
+    background-color: rgba(96, 165, 250, 0.14) !important;
+    background-image: linear-gradient(
+      100deg,
+      rgba(96, 165, 250, 0.1) 20%,
+      rgba(96, 165, 250, 0.34) 40%,
+      rgba(191, 219, 254, 0.48) 50%,
+      rgba(96, 165, 250, 0.34) 60%,
+      rgba(96, 165, 250, 0.1) 80%
+    ) !important;
+  }
+
+  [data-lit-error="1"] {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgba(248, 113, 113, 0.22) 0 6px,
+      rgba(248, 113, 113, 0) 6px 12px
+    ) !important;
+    box-shadow: inset 0 -2px 0 rgba(248, 113, 113, 0.75) !important;
+  }
+
+  .lit-translation.lit-error[data-lit-translation] {
+    color: #fca5a5 !important;
+  }
+
+  .lit-translation .lit-retry {
+    color: #93c5fd !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lit-translation .lit-loading-spinner {
+    animation: none !important;
+  }
+
+  .lit-translation .lit-loading-bar {
+    animation: none !important;
+    background-position: 0 50% !important;
+  }
+
+  [data-lit-translating="1"] {
+    animation: none !important;
+    background-position: 50% 50% !important;
+  }
+}
+
+@media print {
+  .lit-translation[data-lit-translation] {
+    border-left-color: transparent !important;
+    padding-left: 0 !important;
+  }
+}
